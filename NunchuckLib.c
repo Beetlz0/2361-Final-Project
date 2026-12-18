@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "xc.h"
 #include "NunchuckLib.h"
+#include <math.h>
     
 #define FCY 16000000UL
 #define DefaultAddress 0x52
@@ -11,6 +12,41 @@
 #include <libpic30.h>
 
 NunchuckData_t NunchuckData;
+uint8_t deadZone = 10;
+
+void initMotors(){
+    __builtin_write_OSCCONL(OSCCON & 0xBF); // Unlock PPS registers
+    RPOR1bits.RP2R = 18;                    // Map OC1 (function 18) to R2
+    RPOR1bits.RP3R = 19;
+    __builtin_write_OSCCONL(OSCCON | 0x40); // Lock PPS registers
+    
+    OC1CON = 0;
+    OC2CON = 0;
+    
+    PR2 = 64000;
+    
+    OC1R = 0xFF;
+    OC2R = 0xFF;
+    
+    OC1RS = 0;
+    OC2RS = 0;
+    
+    OC1CONbits.OCTSEL = 0; // Select Timer2 as clock source
+    OC1CONbits.OCM = 0x6;  // Enable PWM mode on OC1, fault pin disabled
+    OC2CONbits.OCTSEL = 0; // Select Timer2 as clock source7
+    OC2CONbits.OCM = 0x6;  // Enable PWM mode on OC1, fault pin disabled
+    
+    T2CONbits.TCKPS = 0;
+    T2CONbits.TON = 1;
+}
+
+void changeMotors(int8_t speed1, int8_t speed2){
+    OC1RS = 0;//xFFFF;// - ((abs(speed1)) * 50);
+    OC2RS = 0xFFFF;// - ((abs(speed2)) * 50);
+    
+    LATBbits.LATB6 = speed1 > 0 ? 1 : 0;
+    LATBbits.LATB7 = speed2 > 0 ? 1 : 0;
+}
 
 void initI2C(){
     I2C1CONbits.I2CEN = 0;
@@ -95,8 +131,8 @@ uint8_t readByte(uint8_t ack) {
 }
 
 void decodeNunchuck(){
-    NunchuckData.joyX = NunchuckData.raw[0];
-    NunchuckData.joyY = NunchuckData.raw[1];
+    NunchuckData.joyX = NunchuckData.raw[0] - 0x80;
+    NunchuckData.joyY = NunchuckData.raw[1] - 0x80;
     NunchuckData.acclX = NunchuckData.raw[2];
     NunchuckData.acclY = NunchuckData.raw[3];
     NunchuckData.acclZ = NunchuckData.raw[4];
@@ -134,8 +170,22 @@ uint8_t readNunchuck(){
     return 0;
 }
 
-uint8_t initNunchuck(){
+uint8_t deadZoneCalc(uint8_t data){
+    if(abs(data) < deadZone){
+        return 0;
+    }
+    return data;
+}
+
+uint8_t updateDrive(){
+    readNunchuck();
+    
+    changeMotors(deadZoneCalc(NunchuckData.joyY) + deadZoneCalc(NunchuckData.joyX), deadZoneCalc(NunchuckData.joyY) - deadZoneCalc(NunchuckData.joyX));
+};
+
+uint8_t initDrive(){
     initI2C();
+    initMotors();
     
     __delay_ms(10);
     

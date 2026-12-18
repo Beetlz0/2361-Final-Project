@@ -6,5 +6,5 @@
 CND_BASEDIR=`pwd`
 # default configuration
 CND_ARTIFACT_DIR_default=dist/default/production
-CND_ARTIFACT_NAME_default=FinalProject.X.production.hex
-CND_ARTIFACT_PATH_default=dist/default/production/FinalProject.X.production.hex
+CND_ARTIFACT_NAME_default=2361_Final_Project.production.hex
+CND_ARTIFACT_PATH_default=dist/default/production/2361_Final_Project.production.hex

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <project>
-  <executable name="dist/default/production/FinalProject.X.production.elf">
+  <executable name="dist/default/production/2361_Final_Project.production.elf">
     <memory name="data">
       <units>bytes</units>
       <length>8192</length>
-      <used>14</used>
-      <free>8178</free>
+      <used>16</used>
+      <free>8176</free>
     </memory>
     <memory name="program">
       <units>bytes</units>
       <length>65274</length>
-      <used>1296</used>
-      <free>63978</free>
+      <used>1698</used>
+      <free>63576</free>
     </memory>
   </executable>
 </project>

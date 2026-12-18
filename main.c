@@ -33,16 +33,19 @@ void setup(void){
     TRISA = 0b1111111111111110; //most are inputs
     TRISB = 0b1111110010011111;
     
-    initNunchuck();
+    TRISBbits.TRISB6 = 0; //motor 1 direction output
+    TRISBbits.TRISB7 = 0; //motor 2 direction output
 }
 
 int main(void){
     setup();
    
     __delay_ms(10);
+    initDrive();
+    __delay_ms(10);
     
     while(1) {
-        readNunchuck();
+        updateDrive();
         __delay_ms(1);
         //LATBbits.LATB6 = (NunchuckData.raw[0] >= 0xFA);
         LATBbits.LATB5 = NunchuckData.btnC != 1;

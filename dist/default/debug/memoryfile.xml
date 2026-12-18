@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <project>
-  <executable name="dist/default/debug/FinalProject.X.debug.elf">
+  <executable name="dist/default/debug/2361_Final_Project.debug.elf">
     <memory name="data">
       <units>bytes</units>
       <length>8192</length>
@@ -11,8 +11,8 @@
     <memory name="program">
       <units>bytes</units>
       <length>65274</length>
-      <used>1320</used>
-      <free>63954</free>
+      <used>1296</used>
+      <free>63978</free>
     </memory>
   </executable>
 </project>

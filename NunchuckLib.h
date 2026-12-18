@@ -12,13 +12,16 @@
 extern "C" {
 #endif
 
-    uint8_t initNunchuck();
+    uint8_t initDrive();
     uint8_t readNunchuck();
+    uint8_t updateDrive();
+    void changeMotors(int8_t speed1, int8_t speed2);
+    void initMotors();
     
     typedef struct {
         uint8_t raw[6];
-        uint8_t joyX;
-        uint8_t joyY;
+        int8_t joyX;
+        int8_t joyY;
         uint8_t acclX; // 10-bit (0..1023)
         uint8_t acclY; // 10-bit (0..1023)
         uint8_t acclZ; // 10-bit (0..1023)
