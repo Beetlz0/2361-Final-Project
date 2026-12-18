@@ -25,8 +25,8 @@ void initMotors(){
     
     PR2 = 64000;
     
-    OC1R = 0xFF;
-    OC2R = 0xFF;
+    OC1R = 0;
+    OC2R = 0;
     
     OC1RS = 0;
     OC2RS = 0;
@@ -40,9 +40,15 @@ void initMotors(){
     T2CONbits.TON = 1;
 }
 
-void changeMotors(int8_t speed1, int8_t speed2){
-    OC1RS = 0;//xFFFF;// - ((abs(speed1)) * 50);
-    OC2RS = 0xFFFF;// - ((abs(speed2)) * 50);
+void changeMotors(int16_t speed1, int16_t speed2){
+    if(speed1 > 127) speed1 = 127;
+    if(speed1 < -127) speed1 = -127;
+
+    if(speed2 > 127) speed2 = 127;
+    if(speed2 < -127) speed2 = -127;
+    
+    OC1RS = abs(speed1) * 800L;
+    OC2RS = abs(speed2) * 800L;
     
     LATBbits.LATB6 = speed1 > 0 ? 1 : 0;
     LATBbits.LATB7 = speed2 > 0 ? 1 : 0;
@@ -170,14 +176,15 @@ uint8_t readNunchuck(){
     return 0;
 }
 
-uint8_t deadZoneCalc(uint8_t data){
-    if(abs(data) < deadZone){
-        return 0;
-    }
+int8_t deadZoneCalc(int8_t data){
+    // if(abs(data) < deadZone){
+     //   return 0;
+    //}
+
     return data;
 }
 
-uint8_t updateDrive(){
+void updateDrive(){
     readNunchuck();
     
     changeMotors(deadZoneCalc(NunchuckData.joyY) + deadZoneCalc(NunchuckData.joyX), deadZoneCalc(NunchuckData.joyY) - deadZoneCalc(NunchuckData.joyX));

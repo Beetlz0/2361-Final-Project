@@ -5,14 +5,14 @@
     <memory name="data">
       <units>bytes</units>
       <length>8192</length>
-      <used>94</used>
-      <free>8098</free>
+      <used>96</used>
+      <free>8096</free>
     </memory>
     <memory name="program">
       <units>bytes</units>
       <length>65274</length>
-      <used>1296</used>
-      <free>63978</free>
+      <used>1746</used>
+      <free>63528</free>
     </memory>
   </executable>
 </project>

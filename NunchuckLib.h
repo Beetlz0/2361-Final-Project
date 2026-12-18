@@ -14,8 +14,8 @@ extern "C" {
 
     uint8_t initDrive();
     uint8_t readNunchuck();
-    uint8_t updateDrive();
-    void changeMotors(int8_t speed1, int8_t speed2);
+    void updateDrive();
+    void changeMotors(int16_t speed1, int16_t speed2);
     void initMotors();
     
     typedef struct {
